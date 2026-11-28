@@ -13,14 +13,21 @@ export async function GET(request) {
     return NextResponse.json({ error: 'Postgres not configured' }, { status: 503 });
   }
 
-  const rows =
-    (await query(
-      `SELECT u.id, u.username, u.status, u.created_at AS createdAt,
-              (SELECT COUNT(*)::int FROM clients c WHERE c.user_id = u.id) AS clientCount,
-              (SELECT MAX(created_at) FROM tool_login_events e WHERE e.user_id = u.id) AS lastLogin
-         FROM tool_users u ORDER BY u.id`,
-    )) ?? [];
-  return NextResponse.json({ users: rows.map((r) => ({ ...r, lastLogin: r.lastLogin ? new Date(r.lastLogin).toISOString() : null })) });
+  try {
+    const rows =
+      (await query(
+        `SELECT u.id, u.username, u.status, u.created_at AS createdAt,
+                (SELECT COUNT(*)::int FROM clients c WHERE c.user_id = u.id) AS clientCount,
+                (SELECT MAX(created_at) FROM tool_login_events e WHERE e.user_id = u.id) AS lastLogin
+           FROM tool_users u ORDER BY u.id`,
+      )) ?? [];
+    return NextResponse.json({
+      users: rows.map((r) => ({ ...r, lastLogin: r.lastLogin ? new Date(r.lastLogin).toISOString() : null })),
+    });
+  } catch (error) {
+    // Reveal the real cause (e.g. a missing table) instead of a bare 500.
+    return NextResponse.json({ error: `Database error: ${error?.message || 'query failed'}` }, { status: 500 });
+  }
 }
 
 export async function POST(request) {
@@ -36,16 +43,23 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Password must be at least 6 characters' }, { status: 400 });
   }
 
-  const existing = await query('SELECT id FROM tool_users WHERE username = $1', [name]);
-  if (existing && existing.length) {
-    return NextResponse.json({ error: 'That user ID already exists' }, { status: 409 });
-  }
+  try {
+    const existing = await query('SELECT id FROM tool_users WHERE username = $1', [name]);
+    if (existing && existing.length) {
+      return NextResponse.json({ error: 'That user ID already exists' }, { status: 409 });
+    }
 
-  const hash = hashPassword(String(password));
-  const rows = await query(
-    `INSERT INTO tool_users (username, password_hash) VALUES ($1, $2)
-     RETURNING id, username, status, created_at AS createdAt`,
-    [name, hash],
-  );
-  return NextResponse.json({ ok: true, user: { ...rows[0], createdAt: new Date(rows[0].createdAt).toISOString() } }, { status: 201 });
+    const hash = hashPassword(String(password));
+    const rows = await query(
+      `INSERT INTO tool_users (username, password_hash) VALUES ($1, $2)
+       RETURNING id, username, status, created_at AS createdAt`,
+      [name, hash],
+    );
+    return NextResponse.json(
+      { ok: true, user: { ...rows[0], createdAt: new Date(rows[0].createdAt).toISOString() } },
+      { status: 201 },
+    );
+  } catch (error) {
+    return NextResponse.json({ error: `Database error: ${error?.message || 'query failed'}` }, { status: 500 });
+  }
 }
