@@ -7,6 +7,18 @@ import { dbEnabled, query } from '@/lib/db';
 import { getSession } from '@/lib/admin-auth';
 import { hashPassword } from '@/lib/checklist-auth';
 
+/**
+ * Safely turn a driver-returned timestamp into an ISO string. The Postgres
+ * driver may return a Date object or a text-format string that `new Date()`
+ * cannot parse; this never throws and falls back to the raw value so a bad
+ * date can't fail an otherwise-successful request.
+ */
+function toIso(value) {
+  if (value == null) return null;
+  const d = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(d.getTime()) ? String(value) : d.toISOString();
+}
+
 export async function GET(request) {
   if (!getSession(request)) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
   if (!dbEnabled) {
@@ -16,13 +28,13 @@ export async function GET(request) {
   try {
     const rows =
       (await query(
-        `SELECT u.id, u.username, u.status, u.created_at AS createdAt,
-                (SELECT COUNT(*)::int FROM clients c WHERE c.user_id = u.id) AS clientCount,
-                (SELECT MAX(created_at) FROM tool_login_events e WHERE e.user_id = u.id) AS lastLogin
+        `SELECT u.id, u.username, u.status, u.created_at AS "createdAt",
+                (SELECT COUNT(*)::int FROM clients c WHERE c.user_id = u.id) AS "clientCount",
+                (SELECT MAX(created_at) FROM tool_login_events e WHERE e.user_id = u.id) AS "lastLogin"
            FROM tool_users u ORDER BY u.id`,
       )) ?? [];
     return NextResponse.json({
-      users: rows.map((r) => ({ ...r, lastLogin: r.lastLogin ? new Date(r.lastLogin).toISOString() : null })),
+      users: rows.map((r) => ({ ...r, createdAt: toIso(r.createdAt), lastLogin: toIso(r.lastLogin) })),
     });
   } catch (error) {
     // Reveal the real cause (e.g. a missing table) instead of a bare 500.
@@ -52,11 +64,11 @@ export async function POST(request) {
     const hash = hashPassword(String(password));
     const rows = await query(
       `INSERT INTO tool_users (username, password_hash) VALUES ($1, $2)
-       RETURNING id, username, status, created_at AS createdAt`,
+       RETURNING id, username, status, created_at AS "createdAt"`,
       [name, hash],
     );
     return NextResponse.json(
-      { ok: true, user: { ...rows[0], createdAt: new Date(rows[0].createdAt).toISOString() } },
+      { ok: true, user: { ...rows[0], createdAt: toIso(rows[0].createdAt) } },
       { status: 201 },
     );
   } catch (error) {

@@ -13,6 +13,17 @@ function isoDay(date) {
   return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())).toISOString().slice(0, 10);
 }
 
+/**
+ * Safely turn a driver-returned timestamp into an ISO string. The Postgres
+ * driver may return a Date object or a text-format string `new Date()` cannot
+ * parse; this never throws and falls back to the raw value.
+ */
+function toIso(value) {
+  if (value == null) return null;
+  const d = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(d.getTime()) ? String(value) : d.toISOString();
+}
+
 export async function GET(request) {
   const session = getSession(request);
   if (!session) {
@@ -87,10 +98,10 @@ export async function GET(request) {
       byTool: Object.fromEntries(byTool?.map((r) => [r.tool, r.requests]) ?? []),
       byStatus: Object.fromEntries(byStatus?.map((r) => [r.status, r.requests]) ?? []),
     },
-    tools: byTool?.map((r) => ({ ...r, lastUsed: r.last_used ? new Date(r.last_used).toISOString() : null })) ?? [],
+    tools: byTool?.map((r) => ({ ...r, lastUsed: toIso(r.last_used) })) ?? [],
     statuses: byStatus ?? [],
     daily: daily?.map((r) => ({ date: r.day.slice(0, 10), requests: r.requests })) ?? [],
-    recent: recent?.map((r) => ({ ...r, createdAt: new Date(r.created_at).toISOString() })) ?? [],
+    recent: recent?.map((r) => ({ ...r, createdAt: toIso(r.created_at) })) ?? [],
     rateLimit: { tool: RATE_LIMIT_TOOL, perDay: RATE_LIMIT_PER_DAY },
   });
 }
