@@ -23,6 +23,7 @@ export async function GET(request) {
   const startIso = `${start}T00:00:00Z`;
   const endIso = `${end}T23:59:59.999Z`;
 
+  try {
   const [logins, usage, users] = await Promise.all([
     query(
       `SELECT to_char(date_trunc('day', created_at), 'YYYY-MM-DD') AS day,
@@ -76,4 +77,7 @@ export async function GET(request) {
     users: users?.[0] ?? { n: 0, active: 0 },
     daily: days,
   });
+  } catch (error) {
+    return NextResponse.json({ error: `Database error: ${error?.message || 'query failed'}` }, { status: 500 });
+  }
 }

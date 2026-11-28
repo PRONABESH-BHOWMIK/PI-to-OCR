@@ -17,27 +17,31 @@ export async function PATCH(request, { params }) {
   const id = Number(params.id);
   const body = await request.json().catch(() => ({}));
 
-  const existing = await query('SELECT id FROM tool_users WHERE id = $1', [id]);
-  if (!existing || !existing.length) return NextResponse.json({ error: 'User not found' }, { status: 404 });
+  try {
+    const existing = await query('SELECT id FROM tool_users WHERE id = $1', [id]);
+    if (!existing || !existing.length) return NextResponse.json({ error: 'User not found' }, { status: 404 });
 
-  if (body.status !== undefined) {
-    if (!VALID_STATUS.includes(body.status)) {
-      return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
+    if (body.status !== undefined) {
+      if (!VALID_STATUS.includes(body.status)) {
+        return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
+      }
+      await query('UPDATE tool_users SET status = $1, updated_at = now() WHERE id = $2', [body.status, id]);
     }
-    await query('UPDATE tool_users SET status = $1, updated_at = now() WHERE id = $2', [body.status, id]);
-  }
 
-  if (body.password !== undefined) {
-    if (!body.password || String(body.password).length < 6) {
-      return NextResponse.json({ error: 'Password must be at least 6 characters' }, { status: 400 });
+    if (body.password !== undefined) {
+      if (!body.password || String(body.password).length < 6) {
+        return NextResponse.json({ error: 'Password must be at least 6 characters' }, { status: 400 });
+      }
+      await query('UPDATE tool_users SET password_hash = $1, updated_at = now() WHERE id = $2', [
+        hashPassword(String(body.password)),
+        id,
+      ]);
     }
-    await query('UPDATE tool_users SET password_hash = $1, updated_at = now() WHERE id = $2', [
-      hashPassword(String(body.password)),
-      id,
-    ]);
-  }
 
-  return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    return NextResponse.json({ error: `Database error: ${error?.message || 'query failed'}` }, { status: 500 });
+  }
 }
 
 export async function DELETE(request, { params }) {
@@ -45,9 +49,14 @@ export async function DELETE(request, { params }) {
   if (!dbEnabled) return NextResponse.json({ error: 'Postgres not configured' }, { status: 503 });
 
   const id = Number(params.id);
-  const existing = await query('SELECT id FROM tool_users WHERE id = $1', [id]);
-  if (!existing || !existing.length) return NextResponse.json({ error: 'User not found' }, { status: 404 });
 
-  await query('DELETE FROM tool_users WHERE id = $1', [id]);
-  return NextResponse.json({ ok: true });
+  try {
+    const existing = await query('SELECT id FROM tool_users WHERE id = $1', [id]);
+    if (!existing || !existing.length) return NextResponse.json({ error: 'User not found' }, { status: 404 });
+
+    await query('DELETE FROM tool_users WHERE id = $1', [id]);
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    return NextResponse.json({ error: `Database error: ${error?.message || 'query failed'}` }, { status: 500 });
+  }
 }
