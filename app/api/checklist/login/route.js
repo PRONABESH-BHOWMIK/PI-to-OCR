@@ -25,7 +25,7 @@ export async function POST(request) {
   const normalized = String(username || '').trim();
 
   const rows = await query(
-    `SELECT id, username, password_hash AS passwordHash, status
+    `SELECT id, username, password_hash AS "passwordHash", status
        FROM tool_users WHERE username = $1`,
     [normalized],
   );

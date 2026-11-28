@@ -39,7 +39,7 @@ export async function GET(request) {
   // Latest financial-year record per client, among active users' clients.
   const fyRows =
     (await query(
-      `SELECT f.id, f.client_id AS clientId, f.fy_label AS fyLabel, f.fy_end_date AS fyEndDate
+      `SELECT f.id, f.client_id AS "clientId", f.fy_label AS "fyLabel", f.fy_end_date AS "fyEndDate"
          FROM fy_records f
          JOIN clients c ON c.id = f.client_id
          JOIN tool_users u ON u.id = c.user_id AND u.status = 'active'
@@ -53,7 +53,7 @@ export async function GET(request) {
 
   for (const fy of fyRows) {
     const client = (
-      (await query('SELECT id, name, ucic, reminder_paused_until AS reminderPausedUntil FROM clients WHERE id = $1', [fy.clientId])) ?? []
+      (await query('SELECT id, name, ucic, reminder_paused_until AS "reminderPausedUntil" FROM clients WHERE id = $1', [fy.clientId])) ?? []
     )[0];
     if (!client) continue;
 
@@ -65,7 +65,7 @@ export async function GET(request) {
 
     const items =
       (await query(
-        `SELECT i.document_type_id AS documentTypeId, d.name AS documentTypeName, i.collected, i.expiry_date AS expiryDate
+        `SELECT i.document_type_id AS "documentTypeId", d.name AS "documentTypeName", i.collected, i.expiry_date AS "expiryDate"
            FROM checklist_items i JOIN document_types d ON d.id = i.document_type_id
           WHERE i.fy_record_id = $1`,
         [fy.id],
