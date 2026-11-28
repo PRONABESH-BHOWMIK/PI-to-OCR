@@ -498,6 +498,7 @@ export default function ImportChecklistPage() {
                   fyIndex={fyIndex}
                   documentTypes={documentTypes}
                   today={today}
+                  ircNumber={draft.ircNumber}
                   onUpdateFy={updateFy}
                   onSetItem={setItem}
                   onAddFacility={addFacility}
@@ -611,7 +612,7 @@ export default function ImportChecklistPage() {
 }
 
 function FyEditor({
-  fy, fyIndex, documentTypes, today, onUpdateFy, onSetItem,
+  fy, fyIndex, documentTypes, today, ircNumber, onUpdateFy, onSetItem,
   onAddFacility, onUpdateFacility, onRemoveFacility,
   onAddOfficer, onUpdateOfficer, onRemoveOfficer, onRemoveFy,
   inputCls, stateStyles, stateText, stateBadge, stateLabel, getItem, itemStatus,
@@ -635,13 +636,16 @@ function FyEditor({
       <div className="space-y-2">
         {fyDef.map((d) => {
           const item = getItem(fy, d.name);
-          const { state } = itemStatus(item, { kind: d.kind, fyEndDate: fy.fyEndDate, today });
+          // The IRC document is on file whenever the client has an IRC number,
+          // so it shows as collected even if the checkbox was never ticked.
+          const collected = Boolean(item.collected) || (d.name === 'IRC' && Boolean(ircNumber));
+          const { state } = itemStatus({ ...item, collected }, { kind: d.kind, fyEndDate: fy.fyEndDate, today });
           return (
             <div key={d.name} className={`flex flex-wrap items-center gap-3 rounded-lg border px-4 py-2.5 ${stateStyles[state]}`}>
               <label className="flex items-center gap-2 text-sm font-semibold">
                 <input
                   type="checkbox"
-                  checked={Boolean(item.collected)}
+                  checked={collected}
                   onChange={(e) => onSetItem(fyIndex, d.name, { collected: e.target.checked })}
                   className="h-4 w-4 accent-bottle"
                 />
@@ -855,7 +859,9 @@ function OverallView({ clients, documentTypes, today, onOpenClient }) {
                   let expiredCount = 0;
                   const docCells = documentTypes.map((d) => {
                     const item = items.find((i) => i.documentTypeId === d.id || i.documentTypeName === d.name);
-                    const { state } = itemStatus(item, { kind: d.kind, fyEndDate: fy?.fyEndDate, today });
+                    // The IRC document is on file whenever the client has an IRC number.
+                    const collected = Boolean(item?.collected) || (d.name === 'IRC' && Boolean(c.ircNumber));
+                    const { state } = itemStatus({ ...(item || {}), collected }, { kind: d.kind, fyEndDate: fy?.fyEndDate, today });
                     if (state === 'expired') expiredCount += 1;
                     const cls = state === 'expired' ? expired : state === 'valid' ? valid : uncollected;
                     const label = state === 'expired' ? 'Expired' : state === 'valid' ? 'Current' : 'Not collected';
