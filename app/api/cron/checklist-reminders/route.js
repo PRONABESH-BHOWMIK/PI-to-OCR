@@ -49,6 +49,27 @@ export async function GET(request) {
         ORDER BY f.client_id`,
     )) ?? [];
 
+  // TEMP DIAGNOSTIC: log exactly which database this cron run is reading, so
+  // we can confirm the deployed app points at the branch that holds the data.
+  // Remove once the reminder DB connection is confirmed.
+  try {
+    const diagUrl = process.env.POSTGRES_URL || process.env.DATABASE_URL || '';
+    let diagHost = '(none)';
+    try { diagHost = new URL(diagUrl).hostname; } catch { /* keep (none) */ }
+    const diagConn = (await query('SELECT current_database() AS db, inet_server_addr() AS srvAddr, inet_client_addr() AS cliAddr')) ?? [];
+    const eonCheck =
+      (await query(
+        `SELECT count(*)::int AS n FROM clients c
+           JOIN tool_users u ON u.id = c.user_id AND u.status = 'active'
+          WHERE c.name ILIKE '%Eon Agro%'`,
+      )) ?? [];
+    console.log('[reminder-diag] POSTGRES_URL host:', diagHost);
+    console.log('[reminder-diag] connected:', JSON.stringify(diagConn));
+    console.log('[reminder-diag] fyRows:', fyRows.length, '| Eon Agro active clients:', eonCheck?.[0]?.n ?? '?');
+  } catch (diagErr) {
+    console.log('[reminder-diag] error:', diagErr.message);
+  }
+
   let sent = 0, skipped = 0, errors = 0;
 
   for (const fy of fyRows) {
