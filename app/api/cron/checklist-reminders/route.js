@@ -98,6 +98,9 @@ export async function GET(request) {
       today,
     );
     if (client.name && /eon agro/i.test(client.name)) {
+      console.log('[reminder-diag] Eon Agro today:', today);
+      console.log('[reminder-diag] Eon Agro documentTypes:', JSON.stringify(documentTypes));
+      console.log('[reminder-diag] Eon Agro items raw:', JSON.stringify(items));
       console.log('[reminder-diag] Eon Agro items:', items.length, '| expired:', expired.length,
         '| expiredNames:', JSON.stringify(expired.map((e) => e.name)));
     }
