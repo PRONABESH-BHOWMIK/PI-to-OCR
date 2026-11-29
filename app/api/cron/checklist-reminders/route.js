@@ -15,7 +15,7 @@
 import { NextResponse } from 'next/server';
 import { dbEnabled, query } from '@/lib/db';
 import { sendEmail } from '@/lib/mailer';
-import { buildReminderEmail, expiredItems, itemStatus, todayIso } from '@/lib/checklist-core';
+import { buildReminderEmail, expiredItems, todayIso } from '@/lib/checklist-core';
 
 function authorized(request) {
   const secret = process.env.CRON_SECRET;
@@ -49,27 +49,6 @@ export async function GET(request) {
         ORDER BY f.client_id`,
     )) ?? [];
 
-  // TEMP DIAGNOSTIC: log exactly which database this cron run is reading, so
-  // we can confirm the deployed app points at the branch that holds the data.
-  // Remove once the reminder DB connection is confirmed.
-  try {
-    const diagUrl = process.env.POSTGRES_URL || process.env.DATABASE_URL || '';
-    let diagHost = '(none)';
-    try { diagHost = new URL(diagUrl).hostname; } catch { /* keep (none) */ }
-    const diagConn = (await query('SELECT current_database() AS db, inet_server_addr() AS srvAddr, inet_client_addr() AS cliAddr')) ?? [];
-    const eonCheck =
-      (await query(
-        `SELECT count(*)::int AS n FROM clients c
-           JOIN tool_users u ON u.id = c.user_id AND u.status = 'active'
-          WHERE c.name ILIKE '%Eon Agro%'`,
-      )) ?? [];
-    console.log('[reminder-diag] POSTGRES_URL host:', diagHost);
-    console.log('[reminder-diag] connected:', JSON.stringify(diagConn));
-    console.log('[reminder-diag] fyRows:', fyRows.length, '| Eon Agro active clients:', eonCheck?.[0]?.n ?? '?');
-  } catch (diagErr) {
-    console.log('[reminder-diag] error:', diagErr.message);
-  }
-
   let sent = 0, skipped = 0, errors = 0;
 
   for (const fy of fyRows) {
@@ -97,36 +76,11 @@ export async function GET(request) {
       documentTypes.map((d) => ({ id: d.id, name: d.name, kind: d.kind })),
       today,
     );
-    if (client.name && /eon agro/i.test(client.name)) {
-      console.log('[reminder-diag] Eon Agro today:', today);
-      console.log('[reminder-diag] Eon Agro documentTypes:', JSON.stringify(documentTypes));
-      console.log('[reminder-diag] Eon Agro items raw:', JSON.stringify(items));
-      // Per-item inline state: replicate the expiry decision to see what the
-      // deployed itemStatus actually computes for each document.
-      const dtMap = new Map(documentTypes.map((d) => [d.id, d]));
-      for (const it of items) {
-        const def = dtMap.get(it.documentTypeId) ||
-          documentTypes.find((d) => d.name === it.documentTypeName);
-        const kind = def?.kind || 'dated';
-        const st = itemStatus(it, { kind, fyEndDate: fy.fyEndDate, today });
-        const expiry = kind === 'fy_based' ? fy.fyEndDate : it.expiryDate;
-        console.log('[reminder-diag] Eon Agro item', JSON.stringify({
-          name: def?.name || it.documentTypeName, kind,
-          collected: it.collected, expiryDate: it.expiryDate,
-          today, comparisonTodayGtExpiry: today > expiry, state: st.state,
-        }));
-      }
-      console.log('[reminder-diag] Eon Agro items:', items.length, '| expired:', expired.length,
-        '| expiredNames:', JSON.stringify(expired.map((e) => e.name)));
-    }
     if (expired.length === 0) continue;
 
     const officers =
       (await query('SELECT email FROM officer_emails WHERE fy_record_id = $1', [fy.id])) ?? [];
     const emails = officers.map((o) => o.email).filter(Boolean);
-    if (client.name && /eon agro/i.test(client.name)) {
-      console.log('[reminder-diag] Eon Agro emails:', emails.length, JSON.stringify(emails));
-    }
     if (emails.length === 0) continue;
 
     // Avoid duplicate sends within the week.
@@ -153,9 +107,6 @@ export async function GET(request) {
     });
 
     const result = await sendEmail({ to: emails, subject: email.subject, text: email.text, html: email.html });
-    if (client.name && /eon agro/i.test(client.name)) {
-      console.log('[reminder-diag] Eon Agro sendEmail result:', JSON.stringify(result));
-    }
     if (result.sent) {
       await query('INSERT INTO reminder_log (client_id, fy_record_id) VALUES ($1, $2)', [client.id, fy.id]);
       sent++;
