@@ -81,8 +81,13 @@ export default function ImportChecklistPage() {
   );
 
   const openClient = (client) => {
-    setSelectedId(client.id);
-    setDraft(clone(client));
+    const cloned = clone(client);
+    // A freshly created client (from createClient) has no financial-year
+    // records yet, so draft.fys is undefined. Default it to an empty array
+    // so the client-wise view can render draft.fys.map(...) without crashing.
+    if (!Array.isArray(cloned.fys)) cloned.fys = [];
+    setSelectedId(cloned.id);
+    setDraft(cloned);
     setNotice('');
     setError('');
   };
