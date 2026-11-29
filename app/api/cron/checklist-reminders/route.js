@@ -15,7 +15,7 @@
 import { NextResponse } from 'next/server';
 import { dbEnabled, query } from '@/lib/db';
 import { sendEmail } from '@/lib/mailer';
-import { buildReminderEmail, expiredItems, todayIso } from '@/lib/checklist-core';
+import { buildReminderEmail, expiredItems, itemStatus, todayIso } from '@/lib/checklist-core';
 
 function authorized(request) {
   const secret = process.env.CRON_SECRET;
@@ -101,6 +101,21 @@ export async function GET(request) {
       console.log('[reminder-diag] Eon Agro today:', today);
       console.log('[reminder-diag] Eon Agro documentTypes:', JSON.stringify(documentTypes));
       console.log('[reminder-diag] Eon Agro items raw:', JSON.stringify(items));
+      // Per-item inline state: replicate the expiry decision to see what the
+      // deployed itemStatus actually computes for each document.
+      const dtMap = new Map(documentTypes.map((d) => [d.id, d]));
+      for (const it of items) {
+        const def = dtMap.get(it.documentTypeId) ||
+          documentTypes.find((d) => d.name === it.documentTypeName);
+        const kind = def?.kind || 'dated';
+        const st = itemStatus(it, { kind, fyEndDate: fy.fyEndDate, today });
+        const expiry = kind === 'fy_based' ? fy.fyEndDate : it.expiryDate;
+        console.log('[reminder-diag] Eon Agro item', JSON.stringify({
+          name: def?.name || it.documentTypeName, kind,
+          collected: it.collected, expiryDate: it.expiryDate,
+          today, comparisonTodayGtExpiry: today > expiry, state: st.state,
+        }));
+      }
       console.log('[reminder-diag] Eon Agro items:', items.length, '| expired:', expired.length,
         '| expiredNames:', JSON.stringify(expired.map((e) => e.name)));
     }
