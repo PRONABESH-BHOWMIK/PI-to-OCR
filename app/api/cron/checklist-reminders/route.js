@@ -97,11 +97,18 @@ export async function GET(request) {
       documentTypes.map((d) => ({ id: d.id, name: d.name, kind: d.kind })),
       today,
     );
+    if (client.name && /eon agro/i.test(client.name)) {
+      console.log('[reminder-diag] Eon Agro items:', items.length, '| expired:', expired.length,
+        '| expiredNames:', JSON.stringify(expired.map((e) => e.name)));
+    }
     if (expired.length === 0) continue;
 
     const officers =
       (await query('SELECT email FROM officer_emails WHERE fy_record_id = $1', [fy.id])) ?? [];
     const emails = officers.map((o) => o.email).filter(Boolean);
+    if (client.name && /eon agro/i.test(client.name)) {
+      console.log('[reminder-diag] Eon Agro emails:', emails.length, JSON.stringify(emails));
+    }
     if (emails.length === 0) continue;
 
     // Avoid duplicate sends within the week.
@@ -128,6 +135,9 @@ export async function GET(request) {
     });
 
     const result = await sendEmail({ to: emails, subject: email.subject, text: email.text, html: email.html });
+    if (client.name && /eon agro/i.test(client.name)) {
+      console.log('[reminder-diag] Eon Agro sendEmail result:', JSON.stringify(result));
+    }
     if (result.sent) {
       await query('INSERT INTO reminder_log (client_id, fy_record_id) VALUES ($1, $2)', [client.id, fy.id]);
       sent++;
