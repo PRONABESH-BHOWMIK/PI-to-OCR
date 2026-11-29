@@ -78,6 +78,30 @@ test('expiredItems returns only collected, expired rows', () => {
   assert.deepEqual(expired.map((e) => e.name).sort(), ['IRC', 'Trade TP & KYC']);
 });
 
+test('expiredItems works when DATE columns arrive as Date objects', () => {
+  // @vercel/postgres returns DATE columns (expiry_date, fy_end_date) as
+  // Date objects, while today is a plain 'YYYY-MM-DD' string. A naive
+  // string > Date comparison coerces the string to NaN and is always false,
+  // so nothing would ever be expired. Ensure Date-object inputs are
+  // normalized and compared correctly.
+  const types = [
+    { id: '4', name: 'Membership certificate', kind: 'dated' },
+    { id: '1', name: 'IRC', kind: 'fy_based' },
+  ];
+  const record = {
+    fyEndDate: new Date('2027-06-30T00:00:00.000Z'),
+    items: [
+      { documentTypeId: '4', documentTypeName: 'Membership certificate', collected: true, expiryDate: new Date('2026-11-26T00:00:00.000Z') },
+      { documentTypeId: '4', documentTypeName: 'Membership certificate', collected: true, expiryDate: new Date('2026-11-30T00:00:00.000Z') }, // expires tomorrow -> not expired
+      { documentTypeId: '1', documentTypeName: 'IRC', collected: true, expiryDate: null },
+    ],
+  };
+  const expired = expiredItems(record, types, '2026-11-29');
+  assert.equal(expired.length, 1);
+  assert.equal(expired[0].name, 'Membership certificate');
+  assert.equal(expired[0].expiry, '2026-11-26');
+});
+
 test('buildReminderEmail includes count, client and expired list', () => {
   const email = buildReminderEmail({
     client: { name: 'Acme', ucic: 'UC123' },
