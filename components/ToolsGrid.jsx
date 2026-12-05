@@ -27,11 +27,19 @@ export default function ToolsGrid({ filterable = false }) {
   const coming = shown.filter((t) => t.status !== 'live');
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
       {!filterable && (
-        <div className="mb-10 max-w-2xl">
-          <h2 className="display text-4xl text-ink sm:text-5xl">Tools</h2>
-          <p className="mt-3 text-lg text-mute">{liveToolCount} {liveToolCount === 1 ? 'tool is' : 'tools are'} live. The rest are being built, and this list grows as each one ships.</p>
+        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Available Suite</p>
+            <h2 className="display mt-2 text-2xl text-ink sm:text-3xl">Trade finance tools</h2>
+            <p className="mt-2 text-base text-mute">
+              {liveToolCount} {liveToolCount === 1 ? 'tool is' : 'tools are'} live. Additional utilities ship as each workflow is validated.
+            </p>
+          </div>
+          <Link href="/tools" className="w-fit text-sm font-semibold text-petrol hover:underline">
+            Browse all tools →
+          </Link>
         </div>
       )}
 
@@ -43,8 +51,10 @@ export default function ToolsGrid({ filterable = false }) {
               type="button"
               aria-pressed={category === c}
               onClick={() => setCategory(c)}
-              className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium ${
-                category === c ? 'border-bottle bg-bottle text-white' : 'border-line bg-white text-ink hover:border-bottle'
+              className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
+                category === c
+                  ? 'border-petrol bg-petrol text-white shadow-sm'
+                  : 'border-line bg-white text-mute hover:border-petrol/40 hover:text-ink'
               }`}
             >
               {c}
@@ -54,27 +64,32 @@ export default function ToolsGrid({ filterable = false }) {
       )}
 
       {live.length > 0 && (
-        <div className="grid gap-4">
+        <div className="grid gap-5 md:grid-cols-2">
           {live.map((t) => (
             <Link
               key={t.name}
               href={t.href}
-              className="flex flex-col gap-6 rounded-xl bg-bottle p-6 text-white hover:bg-bottle-dark sm:p-8 md:flex-row md:items-end md:justify-between"
+              className="group flex flex-col justify-between gap-6 rounded-xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-petrol/35 hover:shadow-md sm:p-7"
             >
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-marigold px-3 py-1 text-xs font-semibold text-ink">
-                  <span className="h-1.5 w-1.5 rounded-full bg-ink" />
-                  Live now
-                </span>
-                <h3 className="display mt-5 text-4xl sm:text-5xl">{t.name}</h3>
-                <p className="mt-3 max-w-xl text-white/80">{t.description}</p>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-petrol-soft px-3 py-1 text-xs font-semibold text-petrol">
+                    <span className="h-2 w-2 rounded-full bg-ember" />
+                    Live now
+                  </span>
+                  <span className="font-mono text-xs font-medium text-mute">{t.category}</span>
+                </div>
+                <h3 className="display mt-5 text-2xl text-ink transition-colors group-hover:text-petrol sm:text-3xl">{t.name}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-mute sm:text-[15px]">{t.description}</p>
                 {t.subtools && (
-                  <div className="mt-5 max-w-xl border-l-2 border-marigold pl-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-white/55">Available calculators</p>
-                    <ul className="mt-2 space-y-1.5">
+                  <div className="mt-5 rounded-lg border border-petrol-border/70 bg-paper px-4 py-3">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ember-dark">
+                      Included calculator
+                    </p>
+                    <ul className="mt-1.5 space-y-1">
                       {t.subtools.map((subtool) => (
-                        <li key={subtool} className="flex items-center gap-2 font-medium text-white">
-                          <span className="text-marigold" aria-hidden="true">↳</span>
+                        <li key={subtool} className="flex items-center gap-2 text-sm font-semibold text-ink">
+                          <span className="text-ember-dark" aria-hidden="true">↳</span>
                           {subtool}
                         </li>
                       ))}
@@ -82,23 +97,37 @@ export default function ToolsGrid({ filterable = false }) {
                   </div>
                 )}
               </div>
-              <span className="w-fit shrink-0 rounded-md bg-marigold px-5 py-2.5 font-semibold text-ink">Open tool</span>
+
+              <div className="flex items-center justify-between border-t border-line pt-4">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-petrol px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-petrol-dark">
+                  Open tool
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+                </span>
+              </div>
             </Link>
           ))}
         </div>
       )}
 
       {coming.length > 0 && (
-        <div className={live.length > 0 ? 'mt-12' : ''}>
-          <h3 className="text-xl font-semibold text-ink">Coming next</h3>
-          <ul className="mt-3 grid gap-x-12 border-t border-line md:grid-cols-2">
+        <div className={live.length > 0 ? 'mt-14' : ''}>
+          <div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+            <h3 className="display text-lg text-ink">Roadmap · Coming next</h3>
+            <span className="font-mono text-xs font-semibold text-petrol">{coming.length} planned</span>
+          </div>
+          <ul className="mt-4 grid gap-3.5 md:grid-cols-2">
             {coming.map((t) => (
-              <li key={t.name} className="flex items-start justify-between gap-4 border-b border-line py-4">
+              <li
+                key={t.name}
+                className="flex items-start justify-between gap-4 rounded-xl border border-line bg-white p-4 shadow-sm transition hover:border-petrol-border"
+              >
                 <div>
                   <h4 className="font-semibold text-ink">{t.name}</h4>
-                  <p className="text-sm text-mute">{t.description}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-mute">{t.description}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs text-mute ring-1 ring-line">{t.category}</span>
+                <span className="shrink-0 rounded-full border border-petrol-border bg-petrol-soft px-2.5 py-0.5 text-xs font-semibold text-petrol">
+                  {t.category}
+                </span>
               </li>
             ))}
           </ul>

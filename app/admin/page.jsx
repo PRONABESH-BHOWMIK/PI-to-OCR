@@ -123,8 +123,8 @@ export default function AdminDashboardPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-bottle">Admin</p>
-          <h1 className="display text-5xl text-ink">Usage dashboard</h1>
+          <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Admin</p>
+          <h1 className="display text-4xl text-ink sm:text-5xl">Usage dashboard</h1>
           <p className="mt-3 max-w-2xl text-mute">
             Tool usage recorded by the site, across all tools. Signed in as <span className="font-semibold text-ink">{username}</span>.
           </p>
@@ -132,19 +132,19 @@ export default function AdminDashboardPage() {
         <button
           type="button"
           onClick={logout}
-          className="rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-mute transition hover:border-bottle hover:text-bottle"
+          className="rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-mute transition hover:border-ember hover:text-ember-dark"
         >
           Sign out
         </button>
       </div>
 
       <nav aria-label="Admin" className="mt-6 flex flex-wrap gap-3">
-        <span className="rounded-lg border border-bottle/40 bg-bottle/5 px-4 py-2 text-sm font-semibold text-bottle">
+        <span className="rounded-lg border border-ember-border bg-ember-soft px-4 py-2 text-sm font-semibold text-ember-dark">
           Usage Dashboard
         </span>
         <Link
           href="/admin/user-management"
-          className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-mute transition hover:border-bottle hover:text-bottle"
+          className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-mute transition hover:border-ember hover:text-ember-dark"
         >
           User Management
         </Link>
@@ -163,7 +163,7 @@ export default function AdminDashboardPage() {
             type="date"
             value={start}
             onChange={(e) => setStart(e.target.value)}
-            className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-bottle focus:ring-2 focus:ring-bottle/30"
+            className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-ember focus:ring-2 focus:ring-ember/20"
           />
         </label>
         <label className="block">
@@ -172,13 +172,13 @@ export default function AdminDashboardPage() {
             type="date"
             value={end}
             onChange={(e) => setEnd(e.target.value)}
-            className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-bottle focus:ring-2 focus:ring-bottle/30"
+            className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-ember focus:ring-2 focus:ring-ember/20"
           />
         </label>
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-bottle px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-bottle-dark disabled:opacity-60"
+          className="rounded-lg bg-petrol px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-petrol-dark disabled:opacity-60"
         >
           {busy ? 'Loading…' : 'Apply'}
         </button>
@@ -271,7 +271,7 @@ export default function AdminDashboardPage() {
                 {stats.daily.map((day) => (
                   <div key={day.date} className="flex flex-1 flex-col items-center gap-1">
                     <div
-                      className="w-full rounded-t bg-bottle/80"
+                      className="w-full rounded-t bg-petrol/85"
                       style={{ height: `${Math.max(4, (day.requests / maxDaily) * 100)}%` }}
                       title={`${day.date}: ${day.requests} requests`}
                     />
@@ -331,7 +331,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <Link
                   href="/admin/user-management"
-                  className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-mute transition hover:border-bottle hover:text-bottle"
+                  className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-mute transition hover:border-ember hover:text-ember-dark"
                 >
                   Manage users
                 </Link>
@@ -360,7 +360,7 @@ export default function AdminDashboardPage() {
                   return (
                     <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
                       <div
-                        className="w-full rounded-t bg-bottle/80"
+                        className="w-full rounded-t bg-petrol/85"
                         style={{ height: `${Math.max(4, (d.logins / max) * 100)}%` }}
                         title={`${d.date}: ${d.logins} logins, ${d.usage} uses`}
                       />
@@ -371,7 +371,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <details className="mt-4">
-                <summary className="cursor-pointer text-xs font-semibold text-bottle">Logins by IP (per day)</summary>
+                <summary className="cursor-pointer text-xs font-semibold text-ember-dark">Logins by IP (per day)</summary>
                 <div className="mt-2 max-h-48 overflow-y-auto">
                   {checklistStats.daily.filter((d) => d.logins > 0).length === 0 && (
                     <p className="text-sm text-mute">No logins in this range.</p>

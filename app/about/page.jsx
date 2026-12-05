@@ -15,10 +15,14 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-line bg-white">
+      <section
+        className="border-b border-line text-ink"
+        style={{ background: 'linear-gradient(135deg, #ECF8F9 0%, #D4F0F3 54%, #BAE4EB 100%)' }}
+      >
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-          <h1 className="display max-w-3xl text-5xl text-ink sm:text-6xl lg:text-7xl">Making trade finance accessible</h1>
-          <p className="mt-6 max-w-2xl text-xl text-mute">We build free, professional-grade tools to help trade finance professionals work smarter and faster.</p>
+          <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">About</p>
+          <h1 className="display max-w-3xl text-4xl text-ink sm:text-5xl">Making trade finance accessible</h1>
+          <p className="mt-5 max-w-2xl text-xl text-mute">We build free, professional-grade tools to help trade finance professionals work smarter and faster.</p>
         </div>
       </section>
 
@@ -43,10 +47,10 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-10 rounded-xl bg-bottle p-6 text-white sm:p-8">
-            <h3 className="display text-3xl">Built by Pronabesh Bhowmik, CDCS</h3>
+          <div className="mt-10 rounded-xl bg-gradient-to-br from-petrol to-petrol-end p-6 text-white shadow-md sm:p-8">
+            <h3 className="display text-2xl sm:text-3xl">Built by Pronabesh Bhowmik, CDCS</h3>
             <p className="mt-3 max-w-md text-white/80">A trade finance professional building the tools he wanted on his own desk.</p>
-            <Link href="/contact" className="mt-6 inline-block rounded-md bg-marigold px-5 py-2.5 font-semibold text-ink hover:bg-white">
+            <Link href="/contact" className="mt-6 inline-block rounded-lg bg-ember-tint px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-white">
               Get in touch
             </Link>
           </div>

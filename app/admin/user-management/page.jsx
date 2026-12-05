@@ -132,8 +132,8 @@ export default function AdminChecklistPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-bottle">Admin</p>
-          <h1 className="display text-5xl text-ink">User Management</h1>
+          <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Admin</p>
+          <h1 className="display text-4xl text-ink sm:text-5xl">User Management</h1>
           <p className="mt-3 max-w-2xl text-mute">
             Manage the Client Data Check tool: create, pause, deactivate and delete tool user IDs, reset
             passwords, and manage document types. Admins cannot see client data.
@@ -144,11 +144,11 @@ export default function AdminChecklistPage() {
       <nav aria-label="Admin" className="mt-6 flex flex-wrap gap-3">
         <Link
           href="/admin"
-          className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-mute transition hover:border-bottle hover:text-bottle"
+          className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-mute transition hover:border-ember hover:text-ember-dark"
         >
           Usage Dashboard
         </Link>
-        <span className="rounded-lg border border-bottle/40 bg-bottle/5 px-4 py-2 text-sm font-semibold text-bottle">
+        <span className="rounded-lg border border-ember-border bg-ember-soft px-4 py-2 text-sm font-semibold text-ember-dark">
           User Management
         </span>
       </nav>
@@ -162,13 +162,13 @@ export default function AdminChecklistPage() {
         <form onSubmit={createUser} className="mt-4 flex flex-wrap items-end gap-4">
           <label className="block">
             <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-mute">User ID</span>
-            <input value={newUser.username} onChange={(e) => setNewUser({ ...newUser, username: e.target.value })} className="rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-bottle focus:ring-2 focus:ring-bottle/30" required />
+            <input value={newUser.username} onChange={(e) => setNewUser({ ...newUser, username: e.target.value })} className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-ember focus:ring-2 focus:ring-ember/20" required />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-mute">Password</span>
-            <input type="password" value={newUser.password} onChange={(e) => setNewUser({ ...newUser, password: e.target.value })} className="rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-bottle focus:ring-2 focus:ring-bottle/30" required />
+            <input type="password" value={newUser.password} onChange={(e) => setNewUser({ ...newUser, password: e.target.value })} className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-ember focus:ring-2 focus:ring-ember/20" required />
           </label>
-          <button type="submit" disabled={busy} className="rounded-lg bg-bottle px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-bottle-dark disabled:opacity-60">Create user</button>
+          <button type="submit" disabled={busy} className="rounded-lg bg-petrol px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-petrol-dark disabled:opacity-60">Create user</button>
         </form>
 
         <div className="mt-6 overflow-x-auto">
@@ -195,7 +195,7 @@ export default function AdminChecklistPage() {
                   <td className="py-2.5">
                     <div className="flex flex-wrap gap-2">
                       {u.status !== 'active' && (
-                        <button type="button" onClick={() => setStatus(u.id, 'active')} className="text-xs font-semibold text-bottle hover:underline">Activate</button>
+                        <button type="button" onClick={() => setStatus(u.id, 'active')} className="text-xs font-semibold text-ember-dark hover:underline">Activate</button>
                       )}
                       {u.status === 'active' && (
                         <button type="button" onClick={() => setStatus(u.id, 'paused')} className="text-xs font-semibold text-amber-700 hover:underline">Pause</button>
@@ -203,7 +203,7 @@ export default function AdminChecklistPage() {
                       {u.status !== 'deactivated' && (
                         <button type="button" onClick={() => setStatus(u.id, 'deactivated')} className="text-xs font-semibold text-red-600 hover:underline">Deactivate</button>
                       )}
-                      <button type="button" onClick={() => resetPassword(u.id)} className="text-xs font-semibold text-bottle hover:underline">Reset password</button>
+                      <button type="button" onClick={() => resetPassword(u.id)} className="text-xs font-semibold text-ember-dark hover:underline">Reset password</button>
                       <button type="button" onClick={() => removeUser(u.id, u.username)} className="text-xs font-semibold text-red-600 hover:underline">Delete</button>
                     </div>
                   </td>
@@ -221,16 +221,16 @@ export default function AdminChecklistPage() {
           <form onSubmit={addType} className="mt-4 flex flex-wrap items-end gap-3">
             <label className="block">
               <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-mute">Name</span>
-              <input value={newType.name} onChange={(e) => setNewType({ ...newType, name: e.target.value })} className="rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-bottle focus:ring-2 focus:ring-bottle/30" required />
+              <input value={newType.name} onChange={(e) => setNewType({ ...newType, name: e.target.value })} className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-ember focus:ring-2 focus:ring-ember/20" required />
             </label>
             <label className="block">
               <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-mute">Kind</span>
-              <select value={newType.kind} onChange={(e) => setNewType({ ...newType, kind: e.target.value })} className="rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-bottle focus:ring-2 focus:ring-bottle/30">
+              <select value={newType.kind} onChange={(e) => setNewType({ ...newType, kind: e.target.value })} className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-ember focus:ring-2 focus:ring-ember/20">
                 <option value="dated">Dated (manual expiry)</option>
                 <option value="fy_based">With the financial year</option>
               </select>
             </label>
-            <button type="submit" disabled={busy} className="rounded-lg bg-bottle px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-bottle-dark disabled:opacity-60">Add</button>
+            <button type="submit" disabled={busy} className="rounded-lg bg-petrol px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-petrol-dark disabled:opacity-60">Add</button>
           </form>
           <ul className="mt-4 space-y-1.5">
             {documentTypes.map((d) => (

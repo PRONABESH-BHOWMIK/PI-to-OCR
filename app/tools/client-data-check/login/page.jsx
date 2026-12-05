@@ -35,9 +35,9 @@ export default function ChecklistLoginPage() {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
-      <div className="rounded-2xl border border-line bg-white p-8 shadow-[8px_8px_0_#0E4D3A]">
-        <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-bottle">Client Data Check</p>
-        <h1 className="display text-4xl text-ink">Sign in</h1>
+      <div className="rounded-xl border border-line bg-white p-8 shadow-md">
+        <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Client Data Check</p>
+        <h1 className="display text-3xl text-ink">Sign in</h1>
         <p className="mt-2 text-sm text-mute">
           Use the user ID and password issued for your trade-finance group.
         </p>
@@ -51,7 +51,7 @@ export default function ChecklistLoginPage() {
               autoComplete="username"
               autoFocus
               required
-              className="w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-ink outline-none focus:border-bottle focus:ring-2 focus:ring-bottle/30"
+              className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-ink outline-none transition focus:border-ember focus:ring-2 focus:ring-ember/20"
             />
           </label>
           <label className="block">
@@ -62,7 +62,7 @@ export default function ChecklistLoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
               required
-              className="w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-ink outline-none focus:border-bottle focus:ring-2 focus:ring-bottle/30"
+              className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-ink outline-none transition focus:border-ember focus:ring-2 focus:ring-ember/20"
             />
           </label>
 
@@ -75,7 +75,7 @@ export default function ChecklistLoginPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-lg bg-bottle px-5 py-3 font-semibold text-white transition hover:bg-bottle-dark disabled:opacity-60"
+            className="w-full rounded-lg bg-petrol px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-petrol-dark disabled:opacity-60"
           >
             {busy ? 'Signing in…' : 'Sign in'}
           </button>

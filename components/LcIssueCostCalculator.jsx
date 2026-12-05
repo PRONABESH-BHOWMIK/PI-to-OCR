@@ -69,7 +69,7 @@ function numericError(value) {
   return Number.isFinite(parsed) && parsed >= 0 ? '' : 'Enter zero or a positive number.';
 }
 
-const inputClass = 'mt-1.5 w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-[15px] font-medium text-ink shadow-sm placeholder:font-normal placeholder:text-mute/60 hover:border-mute focus:border-bottle focus:outline-none focus:ring-2 focus:ring-bottle/10';
+const inputClass = 'mt-1.5 w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[15px] font-medium text-ink shadow-sm placeholder:font-normal placeholder:text-mute/60 hover:border-petrol-border focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20';
 
 function Field({ id, label, suffix, hint, error, className = '', ...props }) {
   return (
@@ -144,7 +144,7 @@ function DateField({ id, label, value, onChange, error, hint, action }) {
         <label htmlFor={id} className="text-sm font-semibold text-ink">{label}</label>
         {action}
       </div>
-      <div className="relative mt-1.5 rounded-md focus-within:ring-2 focus-within:ring-bottle/10">
+      <div className="relative mt-1.5 rounded-lg focus-within:ring-2 focus-within:ring-ember/20">
         <input
           id={id}
           type="text"
@@ -191,9 +191,9 @@ function SectionCard({ number, title, description, children }) {
   return (
     <section className="rounded-xl border border-line bg-white p-5 shadow-sm sm:p-6">
       <div className="mb-6 flex items-start gap-3">
-        <span className="display flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-marigold text-sm text-ink">{number}</span>
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-ember-border bg-ember-soft font-mono text-xs font-semibold text-ember-dark">{number}</span>
         <div>
-          <h2 className="text-lg font-bold text-ink">{title}</h2>
+          <h2 className="text-base font-bold text-ink sm:text-lg">{title}</h2>
           <p className="mt-0.5 text-sm text-mute">{description}</p>
         </div>
       </div>
@@ -469,15 +469,15 @@ export default function LcIssueCostCalculator() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
-      <details className="no-print group mb-6 rounded-lg border border-marigold/70 bg-[#FFFBEB] open:shadow-sm">
+      <details className="no-print group mb-6 rounded-xl border border-ember-border bg-ember-soft open:shadow-sm">
         <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 text-sm text-ink marker:hidden">
-          <svg className="h-5 w-5 shrink-0 text-bottle" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg className="h-5 w-5 shrink-0 text-ember-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" strokeLinecap="round" />
           </svg>
           <span><strong>Calculation notes:</strong> review the tolerance, commission and VAT formulas used in this estimate.</span>
-          <svg className="ml-auto h-4 w-4 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m5 7 5 5 5-5" /></svg>
+          <svg className="ml-auto h-4 w-4 shrink-0 text-ember-dark transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m5 7 5 5 5-5" /></svg>
         </summary>
-        <div className="grid gap-3 border-t border-marigold/40 px-4 py-4 text-sm leading-relaxed text-ink/80 sm:grid-cols-2 sm:px-5">
+        <div className="grid gap-3 border-t border-ember-border/60 px-4 py-4 text-sm leading-relaxed text-ink/80 sm:grid-cols-2 sm:px-5">
           <p><strong className="text-ink">Tolerance:</strong> LC value + (LC value × tolerance %).</p>
           <p><strong className="text-ink">Commission VAT:</strong> 15% × issuance commission.</p>
           <p><strong className="text-ink">Issuance commission:</strong> full rate for the first 90 days, then first-quarter commission ÷ 90 × extra days. Flat commission ignores extra days.</p>
@@ -497,7 +497,7 @@ export default function LcIssueCostCalculator() {
                     type="button"
                     aria-pressed={form.currency === code}
                     onClick={() => selectCurrency(code)}
-                    className={`min-w-14 rounded-md border px-3.5 py-2 text-sm font-semibold transition-colors ${form.currency === code ? 'border-bottle bg-bottle text-white' : 'border-line bg-white text-ink hover:border-bottle hover:bg-paper'}`}
+                    className={`min-w-14 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${form.currency === code ? 'border-petrol bg-petrol text-white shadow-sm' : 'border-line bg-white text-ink hover:border-ember hover:bg-paper'}`}
                   >
                     {code}
                   </button>
@@ -506,7 +506,7 @@ export default function LcIssueCostCalculator() {
                   type="button"
                   aria-pressed={form.currency === 'CUSTOM'}
                   onClick={() => selectCurrency('CUSTOM')}
-                  className={`rounded-md border px-3.5 py-2 text-sm font-semibold ${form.currency === 'CUSTOM' ? 'border-bottle bg-bottle text-white' : 'border-line bg-white text-ink hover:border-bottle hover:bg-paper'}`}
+                  className={`rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${form.currency === 'CUSTOM' ? 'border-petrol bg-petrol text-white shadow-sm' : 'border-line bg-white text-ink hover:border-ember hover:bg-paper'}`}
                 >
                   Other
                 </button>
@@ -539,7 +539,7 @@ export default function LcIssueCostCalculator() {
                   type="button"
                   onClick={() => fetchRate()}
                   disabled={rateLoading || !BB_CURRENCIES.includes(currency)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-bottle hover:underline disabled:cursor-not-allowed disabled:text-mute disabled:no-underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-ember-dark hover:underline disabled:cursor-not-allowed disabled:text-mute disabled:no-underline"
                 >
                   <RefreshIcon spinning={rateLoading} />
                   {rateLoading ? 'Fetching rate' : 'Refresh BB rate'}
@@ -561,14 +561,14 @@ export default function LcIssueCostCalculator() {
               </div>
               <div className="mt-1.5 min-h-8 text-xs leading-relaxed" aria-live="polite">
                 {errors.exchangeRate ? <p className="text-red-700">{errors.exchangeRate}</p> : rateError ? (
-                  <p className="text-red-700">{rateError} <a href={BANGLADESH_BANK_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-bottle underline">Open source</a></p>
+                  <p className="text-red-700">{rateError} <a href={BANGLADESH_BANK_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-ember-dark underline">Open source</a></p>
                 ) : rateLoading ? (
                   <p className="text-mute">Looking for the latest published ask rate…</p>
                 ) : (
                   <p className="text-mute">
-                    {rateIsCustom && form.exchangeRate ? <span className="font-semibold text-bottle">Custom rate in use. </span> : null}
+                    {rateIsCustom && form.exchangeRate ? <span className="font-semibold text-ember-dark">Custom rate in use. </span> : null}
                     {rateMeta ? (
-                      <>Bangladesh Bank {rateMeta.rateType} rate{rateMeta.effectiveDate ? ` · effective ${formatDate(rateMeta.effectiveDate)}` : ''}. <a href={rateMeta.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-bottle underline">View source</a></>
+                      <>Bangladesh Bank {rateMeta.rateType} rate{rateMeta.effectiveDate ? ` · effective ${formatDate(rateMeta.effectiveDate)}` : ''}. <a href={rateMeta.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ember-dark underline">View source</a></>
                     ) : 'You can edit the auto-filled rate to match your bank.'}
                   </p>
                 )}
@@ -582,7 +582,7 @@ export default function LcIssueCostCalculator() {
               </div>
               <div className="bg-paper p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-mute">Total LC value in BDT</p>
-                <p className="mt-1.5 break-words text-lg font-bold tabular-nums text-bottle"><span className="mr-1 text-xs font-semibold text-mute">BDT</span>{formatAmount(result.bdtValueWithTolerance)}</p>
+                <p className="mt-1.5 break-words font-mono text-lg font-bold tabular-nums text-petrol"><span className="mr-1 font-sans text-xs font-semibold text-mute">BDT</span>{formatAmount(result.bdtValueWithTolerance)}</p>
               </div>
             </div>
           </SectionCard>
@@ -594,7 +594,7 @@ export default function LcIssueCostCalculator() {
                 label="LC issue date"
                 value={form.issueDate}
                 onChange={updateIssueDate}
-                action={<button type="button" onClick={() => updateIssueDate(todayIsoDate())} className="rounded px-1.5 py-0.5 text-xs font-semibold text-bottle hover:bg-paper hover:underline">Today</button>}
+                action={<button type="button" onClick={() => updateIssueDate(todayIsoDate())} className="rounded px-1.5 py-0.5 text-xs font-semibold text-ember-dark hover:bg-paper hover:underline">Today</button>}
               />
               <Field
                 id="tenor-days"
@@ -617,13 +617,13 @@ export default function LcIssueCostCalculator() {
               />
             </div>
 
-            <div className="mt-5 flex flex-col gap-4 rounded-lg bg-bottle px-4 py-3 text-white sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-5 flex flex-col gap-4 rounded-xl bg-petrol px-4 py-3.5 text-white sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs text-white/65">Tenor <span className="text-white/50">(issue date inclusive)</span></p>
-                <p className="mt-0.5 text-xl font-bold tabular-nums">{result.tenor || '—'} <span className="text-sm font-medium text-white/70">days</span></p>
-                <p className="mt-1 text-[11px] text-white/55">{result.flatCommission ? 'Flat commission selected: only the first quarter is charged.' : 'Extra-day commission = first-quarter commission ÷ 90 × extra days.'}</p>
+                <p className="text-xs text-slate-300">Tenor <span className="text-slate-400">(issue date inclusive)</span></p>
+                <p className="mt-0.5 font-mono text-xl font-bold tabular-nums">{result.tenor || '—'} <span className="font-sans text-sm font-medium text-slate-300">days</span></p>
+                <p className="mt-1 text-[11px] text-slate-300/80">{result.flatCommission ? 'Flat commission selected: only the first quarter is charged.' : 'Extra-day commission = first-quarter commission ÷ 90 × extra days.'}</p>
               </div>
-              <span className="w-fit shrink-0 rounded-full bg-marigold px-3 py-1.5 text-center text-xs font-bold text-ink">{result.additionalDays} {result.additionalDays === 1 ? 'day' : 'days'}<span className="block text-[10px] font-medium">{result.flatCommission ? 'not charged' : 'beyond first quarter'}</span></span>
+              <span className="w-fit shrink-0 rounded-full bg-ember-tint px-3.5 py-1.5 text-center text-xs font-bold text-ink">{result.additionalDays} {result.additionalDays === 1 ? 'day' : 'days'}<span className="block text-[10px] font-medium text-ink/75">{result.flatCommission ? 'not charged' : 'beyond first quarter'}</span></span>
             </div>
 
             <div className="mt-5 grid gap-5 sm:grid-cols-3">
@@ -631,12 +631,12 @@ export default function LcIssueCostCalculator() {
               <Field id="margin-rate" label="Margin rate" suffix="%" placeholder="0.00" value={form.marginRate} onChange={(event) => updateField('marginRate', event.target.value)} error={errors.marginRate} />
               <Field id="confirmation-rate" label="Confirmation rate" suffix="%" placeholder="0.00" value={form.confirmationRate} onChange={(event) => updateField('confirmationRate', event.target.value)} error={errors.confirmationRate} />
             </div>
-            <label className="mt-4 inline-flex w-fit cursor-pointer items-center gap-2.5 rounded-md border border-line bg-paper px-3 py-2 text-xs font-bold text-ink hover:border-bottle">
+            <label className="mt-4 inline-flex w-fit cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-paper px-3 py-2 text-xs font-bold text-ink hover:border-ember">
               <input
                 type="checkbox"
                 checked={form.flatCommission}
                 onChange={(event) => updateField('flatCommission', event.target.checked)}
-                className="h-4 w-4 accent-[#0E4D3A]"
+                className="h-4 w-4 accent-[#0B3B31]"
               />
               <span>FLAT COMMISSION</span>
               <span className="text-[11px] font-normal text-mute">First quarter only</span>
@@ -644,7 +644,7 @@ export default function LcIssueCostCalculator() {
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="mr-1 text-xs text-mute">Quick commission rates</span>
               {QUICK_COMMISSION_RATES.map((rate) => (
-                <button key={rate} type="button" onClick={() => updateField('issueCommissionRate', rate)} aria-pressed={form.issueCommissionRate === rate} className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${form.issueCommissionRate === rate ? 'border-bottle bg-bottle text-white' : 'border-line bg-paper text-bottle hover:border-bottle'}`}>{rate}%</button>
+                <button key={rate} type="button" onClick={() => updateField('issueCommissionRate', rate)} aria-pressed={form.issueCommissionRate === rate} className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${form.issueCommissionRate === rate ? 'border-petrol bg-petrol text-white' : 'border-line bg-paper text-petrol hover:border-ember'}`}>{rate}%</button>
               ))}
               <span className="w-full text-[11px] text-mute">Shortcuts only—use the rate in your bank’s tariff.</span>
             </div>
@@ -669,11 +669,11 @@ export default function LcIssueCostCalculator() {
         </div>
 
         <aside className="print-summary min-w-0 lg:sticky lg:top-24" aria-label="LC issue cost estimate">
-          <section className="overflow-hidden rounded-xl bg-bottle text-white shadow-[7px_7px_0_#D9E0DC]">
+          <section className="overflow-hidden rounded-xl bg-gradient-to-b from-petrol to-petrol-dark text-white shadow-lg">
             <div className="p-6 pb-4 sm:p-7 sm:pb-5">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-marigold">Estimated total</p>
-                <span className="no-print inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white/80"><span className="h-1.5 w-1.5 rounded-full bg-marigold" />Live estimate</span>
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-tint">Estimated total</p>
+                <span className="no-print inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/80"><span className="h-1.5 w-1.5 rounded-full bg-ember-tint" />Live estimate</span>
               </div>
               {hasErrors ? (
                 <p className="mt-5 text-2xl font-bold text-white">Check highlighted inputs</p>
@@ -718,17 +718,17 @@ export default function LcIssueCostCalculator() {
               <BreakdownRow label="Other charge" value={result.otherCharge} />
             </dl>
 
-            <div className="no-print border-t border-white/20 p-5 sm:px-7">
+            <div className="no-print border-t border-white/15 p-5 sm:px-7">
               <div className="grid grid-cols-2 gap-3">
-                <button type="button" onClick={copySummary} className="rounded-md bg-marigold px-3 py-2.5 text-sm font-bold text-ink hover:bg-white">Copy summary</button>
-                <button type="button" onClick={() => window.print()} className="rounded-md border border-white/40 px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Print / PDF</button>
+                <button type="button" onClick={copySummary} className="rounded-lg bg-ember-tint px-3 py-2.5 text-sm font-semibold text-ink transition hover:bg-white">Copy summary</button>
+                <button type="button" onClick={() => window.print()} className="rounded-lg border border-white/30 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">Print / PDF</button>
               </div>
-              <p className="mt-2 min-h-4 text-center text-xs text-marigold" role="status">{copyStatus}</p>
+              <p className="mt-2 min-h-4 text-center text-xs text-ember-tint" role="status">{copyStatus}</p>
             </div>
           </section>
 
-          <div className="no-print mt-5 flex gap-3 rounded-lg border border-line bg-white p-4 text-xs leading-relaxed text-mute">
-            <svg className="mt-0.5 h-5 w-5 shrink-0 text-bottle" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.9 7.5-9.5V6L12 3Z" /><path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <div className="no-print mt-5 flex gap-3 rounded-xl border border-line bg-white p-4 text-xs leading-relaxed text-mute shadow-sm">
+            <svg className="mt-0.5 h-5 w-5 shrink-0 text-petrol" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.9 7.5-9.5V6L12 3Z" /><path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" /></svg>
             <p><strong className="block text-ink">Private by design</strong>Only the selected currency is requested for the BB rate. Your LC values and charges stay in this browser.</p>
           </div>
           <p className="mt-4 px-1 text-xs leading-relaxed text-mute">Indicative estimate only. Confirm exchange rates, commissions, VAT and fixed charges with your issuing bank.</p>

@@ -16,7 +16,8 @@ export default function ContactPage() {
   return (
     <div className="mx-auto grid max-w-6xl gap-14 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:py-20">
       <div>
-        <h1 className="display text-5xl text-ink sm:text-6xl">Get in touch</h1>
+        <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Contact</p>
+        <h1 className="display text-4xl text-ink sm:text-5xl">Get in touch</h1>
         <p className="mt-5 max-w-md text-lg text-mute">Have a question or a suggestion, or want a new tool built? Reach out by phone, email or LinkedIn, or use the form.</p>
         <dl className="mt-10">
           {ways.map((w) => (
@@ -26,7 +27,7 @@ export default function ContactPage() {
                 <a
                   href={w.href}
                   {...(w.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="underline decoration-marigold decoration-2 underline-offset-4 hover:text-bottle"
+                  className="underline decoration-ember decoration-2 underline-offset-4 transition-colors hover:text-petrol"
                 >
                   {w.value}
                 </a>
@@ -36,7 +37,7 @@ export default function ContactPage() {
         </dl>
       </div>
 
-      <div className="rounded-xl border border-line bg-white p-6 sm:p-8">
+      <div className="rounded-xl border border-line bg-white p-6 shadow-sm sm:p-8">
         <ContactForm />
       </div>
     </div>

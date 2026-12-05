@@ -55,15 +55,18 @@ export default function HsCodeFinderPage() {
     <>
       <Script src={DATA_FILE} strategy="afterInteractive" />
 
-      <section className="border-b border-line bg-white">
+      <section
+        className="border-b border-line text-ink"
+        style={{ background: 'linear-gradient(135deg, #ECF8F9 0%, #D4F0F3 54%, #BAE4EB 100%)' }}
+      >
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12">
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-mute">
-            <Link href="/tools" className="font-medium hover:text-bottle hover:underline">Tools</Link>
+            <Link href="/tools" className="font-medium hover:text-petrol hover:underline">Tools</Link>
             <span aria-hidden="true">/</span>
             <span>Lookup</span>
           </nav>
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-bottle">Lookup · 2026-27 tariff year</p>
-          <h1 className="display text-5xl text-ink sm:text-6xl">HS Code Finder</h1>
+          <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Lookup · 2026-27 tariff year</p>
+          <h1 className="display text-4xl text-ink sm:text-5xl">HS Code Finder</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mute">
             Look up any HS code and see its details exactly as published for the 2026-27 tariff year: description,
             statistical unit and every tax component.
@@ -71,7 +74,8 @@ export default function HsCodeFinderPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="max-w-3xl">
         <label className="block">
           <span className="mb-1.5 block text-sm font-semibold text-ink">
             HS code{codes.length > 1 ? 's' : ''}
@@ -80,7 +84,7 @@ export default function HsCodeFinderPage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="e.g. 52083900 or 5208.39.00 — several codes separated by commas"
-            className="w-full rounded-lg border border-line bg-paper px-3.5 py-3 text-lg text-ink outline-none focus:border-bottle focus:ring-2 focus:ring-bottle/30"
+            className="w-full rounded-lg border border-line bg-white px-4 py-3 text-lg text-ink shadow-sm outline-none transition focus:border-ember focus:ring-2 focus:ring-ember/20"
           />
         </label>
         <p className="mt-2 text-sm text-mute">
@@ -104,37 +108,37 @@ export default function HsCodeFinderPage() {
               {found.length > 0 && (
                 <ul className="space-y-5">
                   {found.map(({ code, row }) => (
-                    <li key={code} className="rounded-xl border border-line bg-white p-6">
+                    <li key={code} className="rounded-xl border border-line bg-white p-6 shadow-sm">
                       {/* Line 1: HS code, chapter and description on one continuous line */}
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <span className="display rounded-md bg-bottle px-3 py-1.5 font-bold text-white">
+                        <span className="rounded-md bg-petrol px-3 py-1 font-mono text-sm font-semibold text-white">
                           {code}
                         </span>
-                        <span className="text-xs font-semibold uppercase tracking-wider text-mute">
+                        <span className="font-mono text-xs font-medium uppercase tracking-wider text-mute">
                           Chapter {code.slice(0, 2)}
                         </span>
                         <span className="font-semibold text-ink">{row.description}</span>
                       </div>
 
                       {/* Line 2: one continuous strip of all tax components */}
-                      <div className="mt-4 flex flex-wrap border-y border-line">
+                      <div className="mt-4 flex flex-wrap overflow-hidden rounded-lg border border-line">
                         {DETAIL_COLUMNS.map((column, index) => (
                           <div
                             key={column.key}
                             className={`flex-1 min-w-[72px] border-r border-line px-3 py-2.5 text-center last:border-r-0 ${
-                              column.key === 'total' ? 'bg-marigold' : ''
+                              column.key === 'total' ? 'bg-ember-soft' : 'bg-paper/60'
                             }`}
                           >
                             <span
                               className={`block text-[10px] font-bold uppercase tracking-wider ${
-                                column.key === 'total' ? 'text-bottle-dark' : 'text-mute'
+                                column.key === 'total' ? 'text-ember-dark' : 'text-mute'
                               }`}
                             >
                               {column.label}
                             </span>
                             <span
-                              className={`mt-1 block text-base font-bold tabular-nums ${
-                                column.key === 'total' ? 'text-bottle-dark' : 'text-ink'
+                              className={`mt-1 block font-mono text-base font-semibold tabular-nums ${
+                                column.key === 'total' ? 'text-ember-dark' : 'text-ink'
                               }`}
                             >
                               {show(row[column.key])}
@@ -174,6 +178,7 @@ export default function HsCodeFinderPage() {
               </p>
             </>
           )}
+        </div>
         </div>
       </div>
     </>

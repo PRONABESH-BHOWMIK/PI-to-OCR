@@ -297,14 +297,14 @@ export default function ImportChecklistPage() {
     onChange: (e) => e.target.value,
   });
 
-  const inputCls = 'w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-bottle focus:ring-2 focus:ring-bottle/30';
+  const inputCls = 'w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none transition focus:border-ember focus:ring-2 focus:ring-ember/20';
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-bottle">Client Data Check</p>
-          <h1 className="display text-5xl text-ink">Client data check</h1>
+          <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Client Data Check</p>
+          <h1 className="display text-4xl text-ink sm:text-5xl">Client data check</h1>
           <p className="mt-3 max-w-2xl text-mute">
             Check and update the required documents of each import client by financial year. Current documents show
             light green; expired or outdated ones show light red. Signed in as <span className="font-semibold text-ink">{username}</span>.
@@ -313,7 +313,7 @@ export default function ImportChecklistPage() {
         <button
           type="button"
           onClick={signOut}
-          className="rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-mute transition hover:border-bottle hover:text-bottle"
+          className="rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-mute transition hover:border-ember hover:text-ember-dark"
         >
           Sign out
         </button>
@@ -323,7 +323,7 @@ export default function ImportChecklistPage() {
         <div
           role="tablist"
           aria-label="Data view"
-          className="inline-flex rounded-lg border border-line bg-white p-1"
+          className="inline-flex rounded-lg border border-line bg-white p-1 shadow-sm"
         >
           <button
             type="button"
@@ -331,7 +331,7 @@ export default function ImportChecklistPage() {
             aria-selected={view === 'clientwise'}
             onClick={() => setView('clientwise')}
             className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${
-              view === 'clientwise' ? 'bg-bottle text-white' : 'text-mute hover:text-ink'
+              view === 'clientwise' ? 'bg-petrol text-white' : 'text-mute hover:text-ink'
             }`}
           >
             Client wise
@@ -342,7 +342,7 @@ export default function ImportChecklistPage() {
             aria-selected={view === 'overall'}
             onClick={() => setView('overall')}
             className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${
-              view === 'overall' ? 'bg-bottle text-white' : 'text-mute hover:text-ink'
+              view === 'overall' ? 'bg-petrol text-white' : 'text-mute hover:text-ink'
             }`}
           >
             Overall view
@@ -381,7 +381,7 @@ export default function ImportChecklistPage() {
           <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-mute">IRC number</span>
           <input value={newClient.ircNumber} onChange={(e) => setNewClient({ ...newClient, ircNumber: e.target.value })} className={inputCls} />
         </label>
-        <button type="submit" disabled={busy} className="self-end rounded-lg bg-bottle px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-bottle-dark disabled:opacity-60">
+        <button type="submit" disabled={busy} className="self-end rounded-lg bg-petrol px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-petrol-dark disabled:opacity-60">
           Add client
         </button>
       </form>
@@ -409,7 +409,7 @@ export default function ImportChecklistPage() {
                     type="button"
                     onClick={() => openClient(c)}
                     className={`w-full rounded-lg border px-4 py-3 text-left transition ${
-                      selectedId === c.id ? 'border-bottle bg-paper' : 'border-line bg-white hover:border-bottle'
+                      selectedId === c.id ? 'border-ember bg-ember-soft/60' : 'border-line bg-white hover:border-ember-border'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -489,7 +489,7 @@ export default function ImportChecklistPage() {
                     placeholder="e.g. 2027-28"
                     className={`${inputCls} w-32`}
                   />
-                  <button type="button" onClick={addFy} className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-ink hover:border-bottle">
+                  <button type="button" onClick={addFy} className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-ink hover:border-ember">
                     Add FY
                   </button>
                 </div>
@@ -531,7 +531,7 @@ export default function ImportChecklistPage() {
                   type="button"
                   onClick={save}
                   disabled={busy}
-                  className="rounded-lg bg-bottle px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-bottle-dark disabled:opacity-60"
+                  className="rounded-lg bg-petrol px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-petrol-dark disabled:opacity-60"
                 >
                   {busy ? 'Saving…' : 'Save'}
                 </button>
@@ -597,7 +597,7 @@ export default function ImportChecklistPage() {
             </div>
 
             <div className="mt-6 flex items-center justify-end gap-3">
-              <button type="button" onClick={closeReauth} disabled={reauth.busy} className="rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-mute transition hover:border-bottle hover:text-bottle disabled:opacity-60">
+              <button type="button" onClick={closeReauth} disabled={reauth.busy} className="rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-mute transition hover:border-ember hover:text-ember-dark disabled:opacity-60">
                 Cancel
               </button>
               <button
@@ -652,7 +652,7 @@ function FyEditor({
                   type="checkbox"
                   checked={collected}
                   onChange={(e) => onSetItem(fyIndex, d.name, { collected: e.target.checked })}
-                  className="h-4 w-4 accent-bottle"
+                  className="h-4 w-4 accent-ember"
                 />
                 {d.name}
               </label>
@@ -729,7 +729,7 @@ function FyEditor({
       <div className="mt-6">
         <div className="mb-2 flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-wider text-mute">Facility numbers</span>
-          <button type="button" onClick={() => onAddFacility(fyIndex)} className="text-xs font-semibold text-bottle hover:underline">
+          <button type="button" onClick={() => onAddFacility(fyIndex)} className="text-xs font-semibold text-ember-dark hover:underline">
             + add facility
           </button>
         </div>
@@ -757,7 +757,7 @@ function FyEditor({
       <div className="mt-6">
         <div className="mb-2 flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-wider text-mute">Dealing officer emails</span>
-          <button type="button" onClick={() => onAddOfficer(fyIndex)} className="text-xs font-semibold text-bottle hover:underline">
+          <button type="button" onClick={() => onAddOfficer(fyIndex)} className="text-xs font-semibold text-ember-dark hover:underline">
             + add email
           </button>
         </div>
@@ -897,7 +897,7 @@ function OverallView({ clients, documentTypes, today, onOpenClient }) {
                         <button
                           type="button"
                           onClick={() => onOpenClient(c)}
-                          className="rounded-lg border border-bottle bg-bottle/5 px-3 py-1 text-xs font-semibold text-bottle transition hover:bg-bottle/10"
+                          className="rounded-lg border border-petrol-border bg-petrol-soft px-3 py-1 text-xs font-semibold text-petrol transition hover:bg-petrol/10"
                         >
                           Open
                         </button>
