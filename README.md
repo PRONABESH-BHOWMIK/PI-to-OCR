@@ -65,6 +65,90 @@ The PI OCR page embeds `public/pi-ocr.html` using `components/ToolFrame.jsx`, so
 
 The searchable PDF and raw extracted text still work when the AI endpoint is unavailable; only the structured item lines, beneficiary information, and checks are missing.
 
+## Setup
+
+This gets a working local copy running. What you need to configure depends on which tools you want to use, so the optional steps are marked.
+
+### 1. Install
+
+```bash
+git clone https://github.com/PRONABESH-BHOWMIK/PI-to-OCR.git
+cd PI-to-OCR
+```
+
+```bash
+npm install
+```
+
+### 2. Create your environment file
+
+```bash
+cp .env.example .env.local
+```
+
+`.env.local` is ignored by git, so values you put there stay out of version control. Set `GROQ_API_KEY` first: it is the only value the Proforma Invoice OCR tool needs. Everything else depends on the features you want:
+
+| To use | Set |
+| --- | --- |
+| Proforma Invoice OCR (AI item extraction) | `GROQ_API_KEY` |
+| Usage logging, a shared per-IP rate limit and the admin dashboard | A Postgres connection (`POSTGRES_URL` or `DATABASE_URL`) and the admin variables |
+| Client Document Checklist | Postgres, the admin variables (the admin creates the tool users) and `CHECKLIST_SESSION_SECRET` |
+| Weekly checklist reminder emails | Postgres, `CRON_SECRET` and the Gmail SMTP variables |
+
+All variables are described in [Environment variables](#environment-variables).
+
+### 3. Database (optional)
+
+Put a PostgreSQL connection string in `DATABASE_URL` (or `POSTGRES_URL`), then create the tables once:
+
+```bash
+psql "$DATABASE_URL" -f scripts/sql/schema.sql
+```
+
+The script creates every table the site uses: usage logs, checklist users and clients, and the reminder log. Without a database the site still runs. Usage rows are skipped and the rate limit uses an in-memory counter, but the checklist tool and reminders will not work.
+
+### 4. Admin login (optional)
+
+Generate a password hash and put it in `.env.local` as `ADMIN_PASSWORD_HASH`, together with `ADMIN_USERNAME` and `ADMIN_SESSION_SECRET`:
+
+```bash
+node scripts/hash-password.js "your password"
+```
+
+```bash
+openssl rand -hex 32
+```
+
+Use the second command to generate the value for `ADMIN_SESSION_SECRET`.
+
+### 5. Checklist tool users (optional)
+
+Checklist accounts are created by the admin, not by self sign-up. Set `CHECKLIST_SESSION_SECRET` in `.env.local` (any long random string, for example from `openssl rand -hex 32`). Without it the app falls back to a temporary secret and sessions are not stable across instances.
+
+After the server is running, sign in at `/admin/login`, open `/admin/user-management` and create a tool user. That user signs in at `/tools/client-data-check/login`.
+
+### 6. Reminder emails (optional)
+
+`vercel.json` schedules a weekly call to `/api/cron/checklist-reminders` (Sundays, 09:00 UTC). The route rejects any request that does not carry `CRON_SECRET`, so set that to a long random string. Vercel sends it as `Authorization: Bearer <CRON_SECRET>`.
+
+To send mail, turn on 2-Step Verification for the Gmail account, create a 16-character App Password (Google account → Security → App passwords) and set `GMAIL_SMTP_USER`, `GMAIL_SMTP_PASS` and, if you want a different sender address, `MAIL_FROM`. If the Gmail values are missing, sends are skipped with a warning and the rest of the app keeps working.
+
+To trigger a run by hand while the dev server is up (this sends real emails if there are expired documents and mail is configured):
+
+```bash
+curl -H "Authorization: Bearer <your CRON_SECRET>" http://localhost:3000/api/cron/checklist-reminders
+```
+
+### 7. Run
+
+```bash
+npm run dev
+```
+
+### 8. Check that it works
+
+Open <http://localhost:3000>, then try `/tools/proforma-invoice-ocr` and `/tools/hs-code-finder`. If you configured them, also check `/admin/login` and `/tools/client-data-check/login`. For the test commands, see [Tests](#tests).
+
 ## Local development
 
 Install dependencies:
@@ -94,7 +178,7 @@ npm run build
 npm start
 ```
 
-Never commit a real API key. This repository does not currently include a `.gitignore`, so prefer shell or deployment-dashboard variables unless you add an ignore rule for files such as `.env.local`.
+Never commit a real API key. The repository's `.gitignore` excludes `.env` and `.env.*` (except `.env.example`), so keeping local values in `.env.local` is safe.
 
 ### Environment variables
 
@@ -109,6 +193,11 @@ Never commit a real API key. This repository does not currently include a `.giti
 | `ADMIN_PASSWORD_HASH` | Yes for the admin panel | scrypt password hash, generated with `node scripts/hash-password.js "your password"`. |
 | `ADMIN_SESSION_SECRET` | Yes for the admin panel | HMAC key for the admin session cookie (`openssl rand -hex 32`). |
 | `RATE_LIMIT_PER_DAY` | No | Per-IP daily limit on `/api/describe`; defaults to `50`. |
+| `CHECKLIST_SESSION_SECRET` | Recommended for the checklist tool | Signs checklist session cookies. Without it a per-process secret is used, so sessions are not stable across instances. |
+| `CRON_SECRET` | Yes for reminder emails | Secret the reminder cron must present as a Bearer token; requests without it are rejected. |
+| `GMAIL_SMTP_USER` | Yes for reminder emails | Gmail address used to send reminders. |
+| `GMAIL_SMTP_PASS` | Yes for reminder emails | 16-character Gmail App Password. |
+| `MAIL_FROM` | No | Sender address shown on reminders; defaults to `GMAIL_SMTP_USER`. |
 
 Model availability and names can change. Use the model environment variables to override the defaults instead of hard-coding a replacement. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` from older documentation are no longer used.
 
