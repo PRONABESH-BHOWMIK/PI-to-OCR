@@ -41,9 +41,9 @@ public/
   tablelines.js              Removes long ruled table lines from the OCR copy
   format.js                  Fixed formatting for items and beneficiary
   verify.js                  Arithmetic checks against numbers in the OCR text
-  tariff-description-check.js  PI OCR exact 8-digit tariff description lookup
+  tariff-description-check.js  PI-OCR-TEXT exact 8-digit tariff description lookup
   data/
-    hs-tariff-descriptions.js   HS code → tariff description table (PI OCR)
+    hs-tariff-descriptions.js   HS code → tariff description table (PI-OCR-TEXT)
     hs-code-tax-2026-27.js      HS code → 2026-27 unit/tax details (HS Code Finder)
 scripts/
   build-hs-tariff-data.py      Rebuilds hs-tariff-descriptions.js from the markdown source
@@ -53,7 +53,7 @@ scripts/
 *.test.js                     Standalone legacy checks (see "Tests" below)
 ```
 
-The PI OCR page embeds `public/pi-ocr.html` using `components/ToolFrame.jsx`, so the original browser tool can remain a static asset. The HS Code Finder loads its data from `public/data/hs-code-tax-2026-27.js` in the browser — no server or API call needed.
+The PI-OCR-TEXT page embeds `public/pi-ocr.html` using `components/ToolFrame.jsx`, so the original browser tool can remain a static asset. The HS Code Finder loads its data from `public/data/hs-code-tax-2026-27.js` in the browser — no server or API call needed.
 
 ## Requirements
 
@@ -203,7 +203,7 @@ Model availability and names can change. Use the model environment variables to 
 
 ## Admin panel, usage tracking and rate limiting
 
-The site logs every tool request to a Postgres `usage_logs` table and protects the AI endpoint with a per-IP daily limit. An admin dashboard at `/admin` shows usage across **all tools** (PI OCR, exchange rate, and any future tool that logs requests).
+The site logs every tool request to a Postgres `usage_logs` table and protects the AI endpoint with a per-IP daily limit. An admin dashboard at `/admin` shows usage across **all tools** (PI-OCR-TEXT, exchange rate, and any future tool that logs requests).
 
 **Setup:**
 

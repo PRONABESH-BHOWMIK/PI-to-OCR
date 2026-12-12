@@ -47,7 +47,7 @@ export default function HeroSection() {
               href="/tools/proforma-invoice-ocr"
               className="whitespace-nowrap rounded-lg bg-petrol px-5 py-3 text-sm font-semibold text-white shadow-md shadow-petrol/15 transition hover:bg-petrol-dark"
             >
-              Open PI OCR Tool →
+              Open PI-OCR-TEXT →
             </Link>
             <Link
               href="/tools/hs-code-finder"
