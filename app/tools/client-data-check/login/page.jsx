@@ -36,7 +36,7 @@ export default function ChecklistLoginPage() {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
       <div className="rounded-xl border border-line bg-white p-8 shadow-md">
-        <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Client Data Check</p>
+        <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Clients' Data Management</p>
         <h1 className="display text-3xl text-ink">Sign in</h1>
         <p className="mt-2 text-sm text-mute">
           Use the user ID and password issued for your trade-finance group.

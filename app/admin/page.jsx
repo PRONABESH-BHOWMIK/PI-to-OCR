@@ -1,6 +1,7 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { TOOL_CATALOG } from '@/lib/tools-catalog';
 import { useRouter } from 'next/navigation';
 
 function fmtDate(iso) {
@@ -107,6 +108,38 @@ export default function AdminDashboardPage() {
     router.replace('/admin/login');
     router.refresh();
   };
+
+  // Every tool on the site, merged with whatever usage was logged. Tools with
+  // no logToken (non-AI tools) and not-yet-built "coming" tools show zero.
+  const toolRows = useMemo(() => {
+    const byToken = new Map((stats?.tools ?? []).map((t) => [t.tool, t]));
+    const rows = TOOL_CATALOG.map((tool) => {
+      const row = tool.logToken ? byToken.get(tool.logToken) : undefined;
+      return {
+        key: `tool:${tool.name}`,
+        name: tool.name,
+        status: tool.status,
+        requests: row?.requests ?? 0,
+        ips: row?.unique_ips ?? 0,
+        lastUsed: row?.lastUsed ?? null,
+      };
+    });
+    // Any logged tool not in the catalog (e.g. a future token): show it too.
+    const known = new Set(TOOL_CATALOG.map((t) => t.logToken).filter(Boolean));
+    for (const t of stats?.tools ?? []) {
+      if (!known.has(t.tool)) {
+        rows.push({
+          key: `raw:${t.tool}`,
+          name: t.tool,
+          status: 'live',
+          requests: t.requests,
+          ips: t.unique_ips,
+          lastUsed: t.lastUsed,
+        });
+      }
+    }
+    return rows;
+  }, [stats]);
 
   if (username === null) {
     return (
@@ -224,15 +257,19 @@ export default function AdminDashboardPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {stats.tools.length === 0 && (
-                    <tr><td colSpan={4} className="py-4 text-mute">No usage recorded in this range.</td></tr>
-                  )}
-                  {stats.tools.map((tool) => (
-                    <tr key={tool.tool} className="border-b border-line/60">
-                      <td className="py-2.5 pr-4 font-semibold text-ink">{tool.tool}</td>
-                      <td className="py-2.5 pr-4 text-right tabular-nums">{tool.requests}</td>
-                      <td className="py-2.5 pr-4 text-right tabular-nums">{tool.unique_ips}</td>
-                      <td className="py-2.5 text-mute">{fmtDate(tool.lastUsed)}</td>
+                  {toolRows.map((row) => (
+                    <tr key={row.key} className="border-b border-line/60">
+                      <td className="py-2.5 pr-4 font-semibold text-ink">
+                        {row.name}
+                        {row.status === 'coming' && (
+                          <span className="ml-2 inline-block rounded-full bg-paper px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-mute">
+                            Coming
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-2.5 pr-4 text-right tabular-nums">{row.requests}</td>
+                      <td className="py-2.5 pr-4 text-right tabular-nums">{row.ips}</td>
+                      <td className="py-2.5 text-mute">{row.lastUsed ? fmtDate(row.lastUsed) : '—'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -319,12 +356,12 @@ export default function AdminDashboardPage() {
             </div>
           </section>
 
-          {/* Client Data Check activity (checklist stats) */}
+          {/* Clients' Data Management activity (checklist stats) */}
           {checklistStats && (
             <section className="mt-6 rounded-xl border border-line bg-white p-6">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <h2 className="display text-2xl text-ink">Client Data Check activity</h2>
+                  <h2 className="display text-2xl text-ink">Clients' Data Management activity</h2>
                   <p className="mt-1 text-sm text-mute">
                     Daily tool logins (with IP addresses) and tool usage, {checklistStats.range.start} – {checklistStats.range.end}.
                   </p>
