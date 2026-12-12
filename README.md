@@ -1,4 +1,4 @@
-# Trade Finance Tools — Proforma Invoice OCR
+# Trade Finance Tools — PI-OCR-TEXT
 
 A Next.js site for trade finance professionals. Its first live tool turns a proforma invoice (PDF or image, English or Bangla) into:
 
@@ -86,11 +86,11 @@ npm install
 cp .env.example .env.local
 ```
 
-`.env.local` is ignored by git, so values you put there stay out of version control. Set `GROQ_API_KEY` first: it is the only value the Proforma Invoice OCR tool needs. Everything else depends on the features you want:
+`.env.local` is ignored by git, so values you put there stay out of version control. Set `GROQ_API_KEY` first: it is the only value the PI-OCR-TEXT tool needs. Everything else depends on the features you want:
 
 | To use | Set |
 | --- | --- |
-| Proforma Invoice OCR (AI item extraction) | `GROQ_API_KEY` |
+| PI-OCR-TEXT (AI item extraction) | `GROQ_API_KEY` |
 | Usage logging, a shared per-IP rate limit and the admin dashboard | A Postgres connection (`POSTGRES_URL` or `DATABASE_URL`) and the admin variables |
 | Client Document Checklist | Postgres, the admin variables (the admin creates the tool users) and `CHECKLIST_SESSION_SECRET` |
 | Weekly checklist reminder emails | Postgres, `CRON_SECRET` and the Gmail SMTP variables |

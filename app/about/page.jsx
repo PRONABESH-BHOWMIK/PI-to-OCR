@@ -43,7 +43,7 @@ export default function AboutPage() {
               Trade Finance Tools was born from a simple frustration: professionals in trade finance lack access to modern, easy-to-use tools for their daily operations. From processing proforma invoices to generating letters of credit, the workflow is still heavily manual and error-prone.
             </p>
             <p>
-              We are building a comprehensive suite of free tools that automate the repetitive parts of the job. Our first tool, the Proforma Invoice OCR Extractor, is just the beginning. We plan to add calculators, generators, validators, and more, all designed specifically for the trade finance industry.
+              We are building a comprehensive suite of free tools that automate the repetitive parts of the job. Our first tool, PI-OCR-TEXT, is just the beginning. We plan to add calculators, generators, validators, and more, all designed specifically for the trade finance industry.
             </p>
           </div>
 

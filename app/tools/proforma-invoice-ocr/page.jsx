@@ -2,7 +2,7 @@ import Link from 'next/link';
 import ToolFrame from '@/components/ToolFrame';
 
 export const metadata = {
-  title: 'Proforma Invoice OCR Extractor',
+  title: 'PI-OCR-TEXT',
   description: 'Upload a proforma invoice (PDF or image, English or Bangla) and get a searchable PDF plus copy-ready item lines, beneficiary and PI number.',
   alternates: { canonical: '/tools/proforma-invoice-ocr' },
 };
@@ -25,7 +25,7 @@ export default function ProformaInvoiceOcrPage() {
           <div className="flex items-center justify-between gap-8">
             <div className="max-w-3xl">
               <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Document processing · English + Bangla</p>
-              <h1 className="display text-4xl text-ink sm:text-5xl">Proforma Invoice OCR</h1>
+              <h1 className="display text-4xl text-ink sm:text-5xl">PI-OCR-TEXT</h1>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mute">
                 Turn a scanned proforma invoice into a searchable PDF and clean, copy-ready item lines—without installing anything.
               </p>
@@ -49,7 +49,7 @@ export default function ProformaInvoiceOcrPage() {
       </section>
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="overflow-hidden rounded-xl">
-          <ToolFrame src="/pi-ocr.html" title="Proforma Invoice OCR Extractor" />
+          <ToolFrame src="/pi-ocr.html" title="PI-OCR-TEXT" />
         </div>
       </div>
     </>

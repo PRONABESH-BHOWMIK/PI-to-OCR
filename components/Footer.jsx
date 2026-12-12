@@ -25,7 +25,7 @@ export default function Footer() {
           <div>
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-ember-tint">Tools</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><Link href="/tools/proforma-invoice-ocr" className={link}>Proforma Invoice OCR</Link></li>
+              <li><Link href="/tools/proforma-invoice-ocr" className={link}>PI-OCR-TEXT</Link></li>
               <li><Link href="/tools/hs-code-finder" className={link}>HS Code Finder</Link></li>
               <li><Link href="/tools/cost-calculator" className={link}>Cost Calculator</Link></li>
               <li><Link href="/tools" className={link}>All tools</Link></li>
@@ -36,7 +36,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><Link href="/about" className={link}>About</Link></li>
               <li><Link href="/contact" className={link}>Contact</Link></li>
-              <li><Link href="/tools/client-data-check" className={link}>Client Data Check</Link></li>
+              <li><Link href="/tools/client-data-check" className={link}>Clients' Data Management</Link></li>
             </ul>
           </div>
           <div>

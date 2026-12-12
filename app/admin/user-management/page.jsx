@@ -135,7 +135,7 @@ export default function AdminChecklistPage() {
           <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Admin</p>
           <h1 className="display text-4xl text-ink sm:text-5xl">User Management</h1>
           <p className="mt-3 max-w-2xl text-mute">
-            Manage the Client Data Check tool: create, pause, deactivate and delete tool user IDs, reset
+            Manage the Clients' Data Management tool: create, pause, deactivate and delete tool user IDs, reset
             passwords, and manage document types. Admins cannot see client data.
           </p>
         </div>

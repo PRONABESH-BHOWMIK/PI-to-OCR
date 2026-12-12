@@ -303,7 +303,7 @@ export default function ImportChecklistPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Client Data Check</p>
+          <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ember-dark">Clients' Data Management</p>
           <h1 className="display text-4xl text-ink sm:text-5xl">Client data check</h1>
           <p className="mt-3 max-w-2xl text-mute">
             Check and update the required documents of each import client by financial year. Current documents show
